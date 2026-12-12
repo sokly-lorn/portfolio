@@ -278,7 +278,7 @@ export type ProjectItem = {
   title: string;
   subtitle: string;
   category: ProjectCategory;
-  status: "Completed" | "In Progress / Refactoring";
+  status: "Completed" | "In Progress";
   summary: string;
   methodology: string[];
   stack: string[];
@@ -309,7 +309,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "2D Dam-Break High-Performance Computing Simulation",
     subtitle: "Parallelized Numerical PDE Solver",
     category: "High-Performance & Scientific Computing",
-    status: "Completed",
+    status: "In Progress",
     summary:
       "Parallelized 2D dam-break numerical solver leveraging OpenMP shared-memory parallelism for shallow-water / fluid flow dynamics and reproducible post-processing in Jupyter.",
     methodology: [
@@ -326,14 +326,13 @@ export const PROJECTS: ProjectItem[] = [
     id: "stock-prediction",
     title: "Stock Price Prediction — Statistical Baselines vs. Deep Learning",
     subtitle: "Comparative Time-Series & Classification Study",
-    category: "In Progress",
-    status: "In Progress / Refactoring",
+    category: "Financial & Risk Modelling",
+    status: "Completed",
     summary:
       "Comparative study benchmarking Logistic Regression and Random Forest baselines against LSTM neural networks for equity price movement modelling.",
     methodology: [
       "Constructs reproducible statistical and ensemble baselines (Logistic Regression, Random Forest) using scikit-learn.",
       "Compares baseline generalization against sequence-based LSTM architectures built in Keras.",
-      "Currently undergoing code refactoring and evaluation pipeline standardization.",
     ],
     stack: ["Python", "scikit-learn", "Keras", "LSTM", "Time Series"],
     githubUrl: "https://github.com/sokly-lorn/Stock-Prediction",
@@ -344,14 +343,13 @@ export const PROJECTS: ProjectItem[] = [
     id: "house-price-prediction",
     title: "House Price Valuation & Predictive Modelling",
     subtitle: "Exploratory Analysis & Econometric Regression",
-    category: "In Progress",
-    status: "In Progress / Refactoring",
+    category: "Financial & Risk Modelling",
+    status: "Completed",
     summary:
       "Exploratory feature analysis and regression modelling for residential real-estate valuation using classical statistical inference and machine learning workflows.",
     methodology: [
       "Performs exploratory data analysis, missing-value diagnostics, and feature engineering in pandas.",
       "Benchmarks interpretable regression models in Statsmodels alongside predictive estimators in scikit-learn.",
-      "Currently undergoing feature pipeline cleanup and documentation refactoring.",
     ],
     stack: ["Python", "pandas", "scikit-learn", "Statsmodels", "Regression"],
     githubUrl: "https://github.com/sokly-lorn/House-Price-Prediction",

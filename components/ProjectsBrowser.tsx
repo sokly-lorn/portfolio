@@ -13,23 +13,23 @@ const FILTERS: FilterValue[] = [
   "In Progress",
 ];
 
+function matchesFilter(project: (typeof PROJECTS)[number], filter: FilterValue) {
+  if (filter === "All") return true;
+  if (filter === "In Progress") return project.status !== "Completed";
+  return project.category === filter;
+}
+
 export default function ProjectsBrowser() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>("All");
 
-  const filtered =
-    activeFilter === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeFilter);
+  const filtered = PROJECTS.filter((p) => matchesFilter(p, activeFilter));
 
   return (
     <div>
       {/* Filter Pills */}
       <div className="flex flex-wrap items-center gap-2">
         {FILTERS.map((filter) => {
-          const count =
-            filter === "All"
-              ? PROJECTS.length
-              : PROJECTS.filter((p) => p.category === filter).length;
+          const count = PROJECTS.filter((p) => matchesFilter(p, filter)).length;
           const active = activeFilter === filter;
           return (
             <button
