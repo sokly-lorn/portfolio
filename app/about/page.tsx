@@ -4,7 +4,6 @@ import Link from "next/link";
 import FadeInSection from "@/components/FadeInSection";
 import GalleryLightbox from "@/components/GalleryLightbox";
 import {
-  EDUCATION_ITEMS,
   MOBILITY_JOURNEY,
   PROFILE,
   SCHOLARSHIPS_AND_HONOURS,
@@ -40,8 +39,8 @@ export default function AboutPage() {
 
         {/* BSc Graduation Milestone Highlight */}
         <FadeInSection className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm dark:border-white/[0.08] dark:bg-[#111827]">
-          <div className="grid items-center lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="relative aspect-[4/3] w-full bg-slate-100 lg:h-full lg:min-h-[24rem] dark:bg-slate-900">
+          <div className="grid lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch">
+            <div className="relative aspect-[4/3] w-full bg-slate-100 lg:aspect-auto lg:min-h-[24rem] dark:bg-slate-900">
               <Image
                 src={BSC_GRADUATION_PHOTO.src}
                 alt={BSC_GRADUATION_PHOTO.alt}
@@ -52,8 +51,8 @@ export default function AboutPage() {
               />
             </div>
 
-            <div className="p-7 sm:p-10">
-              <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20">
+            <div className="flex flex-col justify-center p-7 sm:p-10">
+              <span className="inline-flex w-fit items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200/80 dark:bg-emerald-500/10 dark:text-emerald-300 dark:ring-emerald-400/20">
                 Academic Milestone · 4.71 / 5.00 GPA
               </span>
               <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl dark:text-white">
@@ -87,82 +86,24 @@ export default function AboutPage() {
                 .
               </p>
 
-              <div className="mt-6 space-y-3 border-t border-slate-100 pt-5 dark:border-white/[0.08]">
-                {EDUCATION_ITEMS.map((edu) => (
-                  <div key={edu.id} className="text-xs">
-                    <p className="font-bold text-[#111827] dark:text-white">
-                      {edu.degreeUrl ? (
-                        <a
-                          href={edu.degreeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-slate-300 underline-offset-2 transition hover:decoration-slate-900 dark:decoration-white/25 dark:hover:decoration-white"
-                        >
-                          {edu.degree} ↗
-                        </a>
-                      ) : (
-                        edu.degree
-                      )}
-                    </p>
-                    <p className="text-slate-600 dark:text-slate-400">
-                      {edu.institutionUrl ? (
-                        <a
-                          href={edu.institutionUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/25 dark:hover:text-white"
-                        >
-                          {edu.institution} ↗
-                        </a>
-                      ) : (
-                        edu.institution
-                      )}
-                      {edu.department && edu.departmentUrl && (
-                        <>
-                          {" · "}
-                          <a
-                            href={edu.departmentUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/25 dark:hover:text-white"
-                          >
-                            {edu.department} ↗
-                          </a>
-                        </>
-                      )}
-                      {" · "}
-                      {edu.location}
-                    </p>
-                    {edu.semesterOne && (
-                      <p className="mt-1 text-slate-600 dark:text-slate-300">
-                        <span className="font-semibold text-[#111827] dark:text-white">
-                          {edu.semesterOne.label}:
-                        </span>{" "}
-                        <a
-                          href={edu.semesterOne.universityUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-semibold underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/30 dark:hover:text-white"
-                        >
-                          {edu.semesterOne.university} ↗
-                        </a>{" "}
-                        —{" "}
-                        {edu.semesterOne.majorUrl ? (
-                          <a
-                            href={edu.semesterOne.majorUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/30 dark:hover:text-white"
-                          >
-                            {edu.semesterOne.major} ↗
-                          </a>
-                        ) : (
-                          edu.semesterOne.major
-                        )}
-                      </p>
-                    )}
-                  </div>
-                ))}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 dark:border-white/[0.08]">
+                <p className="text-xs text-slate-600 dark:text-slate-400">
+                  Now pursuing{" "}
+                  <a
+                    href="https://www.mathsdisc.eu/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#111827] underline decoration-slate-300 underline-offset-2 transition hover:decoration-slate-900 dark:text-white dark:decoration-white/25 dark:hover:decoration-white"
+                  >
+                    Erasmus Mundus Joint Masters — MATHS-DISC ↗
+                  </a>
+                </p>
+                <Link
+                  href="/experience#education"
+                  className="text-xs font-semibold text-[#111827] transition hover:underline dark:text-white"
+                >
+                  Full education &amp; mobility →
+                </Link>
               </div>
             </div>
           </div>
