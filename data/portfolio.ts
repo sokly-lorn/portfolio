@@ -41,23 +41,23 @@ export const SCHOLARSHIPS_AND_HONOURS: Scholarship[] = [
     id: "daad-stem",
     title: "DAAD Study Scholarship (STEM)",
     issuer: "German Academic Exchange Service (DAAD)",
-    period: "Awardee",
+    period: "Awarded · Declined",
     badge: "DAAD STEM",
-    highlight: "Merit-Based STEM Fellowship",
+    highlight: "Fully Funded STEM Scholarship · Declined for MATHS-DISC",
     url: "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?detail=57742130",
     description:
-      "Recognized by the German Academic Exchange Service for academic excellence and quantitative research potential in STEM disciplines.",
+      "Selected for the fully funded DAAD STEM study scholarship by the German Academic Exchange Service; declined in favor of the MATHS-DISC Erasmus Mundus Joint Master.",
   },
   {
     id: "czech-gov",
     title: "Czech Government Scholarship",
     issuer: "Government of the Czech Republic",
-    period: "Awardee",
+    period: "Awarded · Declined",
     badge: "State Scholarship",
-    highlight: "State Academic Scholarship",
+    highlight: "Fully Funded State Scholarship · Declined for MATHS-DISC",
     url: "https://mzv.gov.cz/phnompenh/en/development_cooperation_and_business/governmental_scholarships/index.html",
     description:
-      "Awarded a competitive State Academic Scholarship by the Czech Government in recognition of strong mathematical and academic standing.",
+      "Selected for the fully funded Czech Government State Academic Scholarship; declined in favor of the MATHS-DISC Erasmus Mundus Joint Master.",
   },
   {
     id: "stipendium-hungaricum",
@@ -154,7 +154,11 @@ export const WORK_EXPERIENCE: ExperienceItem[] = [
 export type EducationItem = {
   id: string;
   degree: string;
+  degreeUrl?: string;
   institution: string;
+  institutionUrl?: string;
+  department?: string;
+  departmentUrl?: string;
   location: string;
   period: string;
   distinction: string;
@@ -164,13 +168,15 @@ export type EducationItem = {
     university: string;
     universityUrl: string;
     major: string;
+    majorUrl?: string;
   };
 };
 
 export const EDUCATION_ITEMS: EducationItem[] = [
   {
     id: "msc-maths-disc",
-    degree: "MSc — MATHS-DISC (Erasmus Mundus Joint Master)",
+    degree: "Erasmus Mundus Joint Masters — MATHS-DISC",
+    degreeUrl: "https://www.mathsdisc.eu/",
     institution: "Computational Finance & Circular Economy Track",
     location: "Germany (Semester 1) → University of Verona, Italy (Semester 2)",
     period: "Current",
@@ -182,12 +188,17 @@ export const EDUCATION_ITEMS: EducationItem[] = [
       university: "Bergische Universität Wuppertal",
       universityUrl: "https://www.uni-wuppertal.de/de/",
       major: "MSc in Computer Simulation in Science (CSiS)",
+      majorUrl: "https://csis.uni-wuppertal.de/en/",
     },
   },
   {
     id: "bsc-bme",
     degree: "BSc in Mathematics",
+    degreeUrl: "https://math.bme.hu/?language=en",
     institution: "Budapest University of Technology and Economics (BME)",
+    institutionUrl: "https://www.bme.hu/en",
+    department: "Institute of Mathematics",
+    departmentUrl: "https://math.bme.hu/?language=en",
     location: "Budapest, Hungary",
     period: "Aug 2021 – Jun 2024",
     distinction: "Excellent with Highest Honours (First-Class Honours · 4.71 / 5.00)",

@@ -174,10 +174,46 @@ export default function HomePage() {
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-bold text-[#111827] sm:text-xl dark:text-white">
-                    {edu.degree}
+                    {edu.degreeUrl ? (
+                      <a
+                        href={edu.degreeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 underline decoration-slate-300 underline-offset-4 transition hover:decoration-slate-900 dark:decoration-white/25 dark:hover:decoration-white"
+                      >
+                        <span>{edu.degree}</span>
+                        <span aria-hidden="true" className="text-sm font-normal text-slate-500 dark:text-slate-400">↗</span>
+                      </a>
+                    ) : (
+                      edu.degree
+                    )}
                   </h3>
                   <p className="mt-0.5 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                    {edu.institution}
+                    {edu.institutionUrl ? (
+                      <a
+                        href={edu.institutionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] hover:decoration-slate-900 dark:decoration-white/25 dark:hover:text-white dark:hover:decoration-white"
+                      >
+                        {edu.institution} ↗
+                      </a>
+                    ) : (
+                      edu.institution
+                    )}
+                    {edu.department && edu.departmentUrl && (
+                      <>
+                        {" · "}
+                        <a
+                          href={edu.departmentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] hover:decoration-slate-900 dark:decoration-white/25 dark:hover:text-white dark:hover:decoration-white"
+                        >
+                          {edu.department} ↗
+                        </a>
+                      </>
+                    )}
                   </p>
                   <p className="mt-0.5 font-mono text-xs text-slate-500 dark:text-slate-400">
                     {edu.location}
@@ -206,7 +242,21 @@ export default function HomePage() {
                     </p>
                   </div>
                   <p className="text-xs font-medium text-[#4B5563] dark:text-[#9CA3AF]">
-                    Major: <span className="font-semibold text-[#111827] dark:text-white">{edu.semesterOne.major}</span>
+                    Major:{" "}
+                    {edu.semesterOne.majorUrl ? (
+                      <a
+                        href={edu.semesterOne.majorUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#111827] underline decoration-slate-300 underline-offset-2 transition hover:decoration-slate-900 dark:text-white dark:decoration-white/30 dark:hover:decoration-white"
+                      >
+                        {edu.semesterOne.major} ↗
+                      </a>
+                    ) : (
+                      <span className="font-semibold text-[#111827] dark:text-white">
+                        {edu.semesterOne.major}
+                      </span>
+                    )}
                   </p>
                 </div>
               )}
@@ -305,22 +355,9 @@ export default function HomePage() {
                       {item.description}
                     </p>
                   </div>
-                  <div className="flex shrink-0 flex-row items-center gap-2 sm:flex-col sm:items-end">
-                    <span className="w-fit rounded-md bg-white px-3 py-1 font-mono text-xs font-medium text-slate-700 ring-1 ring-slate-200/80 dark:bg-white/[0.06] dark:text-slate-300 dark:ring-white/10">
-                      {item.period}
-                    </span>
-                    {item.url && (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#111827] transition hover:underline dark:text-slate-200"
-                      >
-                        <span>Program site</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
+                  <span className="w-fit shrink-0 rounded-md bg-white px-3 py-1 font-mono text-xs font-medium text-slate-700 ring-1 ring-slate-200/80 dark:bg-white/[0.06] dark:text-slate-300 dark:ring-white/10">
+                    {item.period}
+                  </span>
                 </div>
               </div>
             ))}

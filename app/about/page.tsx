@@ -60,7 +60,24 @@ export default function AboutPage() {
                 BSc in Mathematics — Excellent with Highest Honours
               </h2>
               <p className="mt-2 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                Budapest University of Technology and Economics (BME), Hungary · Aug 2021 – Jun 2024
+                <a
+                  href="https://www.bme.hu/en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/25 dark:hover:text-white"
+                >
+                  Budapest University of Technology and Economics (BME) ↗
+                </a>
+                {" · "}
+                <a
+                  href="https://math.bme.hu/?language=en"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/25 dark:hover:text-white"
+                >
+                  Institute of Mathematics ↗
+                </a>
+                {" · Hungary · Aug 2021 – Jun 2024"}
               </p>
               <p className="mt-4 text-sm leading-relaxed text-[#4B5563] dark:text-[#9CA3AF]">
                 Completed undergraduate studies in Mathematics under the Stipendium Hungaricum Scholarship, graduating with First-Class / Highest Honours. Bachelor Thesis:{" "}
@@ -74,10 +91,47 @@ export default function AboutPage() {
                 {EDUCATION_ITEMS.map((edu) => (
                   <div key={edu.id} className="text-xs">
                     <p className="font-bold text-[#111827] dark:text-white">
-                      {edu.degree}
+                      {edu.degreeUrl ? (
+                        <a
+                          href={edu.degreeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-slate-300 underline-offset-2 transition hover:decoration-slate-900 dark:decoration-white/25 dark:hover:decoration-white"
+                        >
+                          {edu.degree} ↗
+                        </a>
+                      ) : (
+                        edu.degree
+                      )}
                     </p>
                     <p className="text-slate-600 dark:text-slate-400">
-                      {edu.institution} · {edu.location}
+                      {edu.institutionUrl ? (
+                        <a
+                          href={edu.institutionUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/25 dark:hover:text-white"
+                        >
+                          {edu.institution} ↗
+                        </a>
+                      ) : (
+                        edu.institution
+                      )}
+                      {edu.department && edu.departmentUrl && (
+                        <>
+                          {" · "}
+                          <a
+                            href={edu.departmentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/25 dark:hover:text-white"
+                          >
+                            {edu.department} ↗
+                          </a>
+                        </>
+                      )}
+                      {" · "}
+                      {edu.location}
                     </p>
                     {edu.semesterOne && (
                       <p className="mt-1 text-slate-600 dark:text-slate-300">
@@ -92,7 +146,19 @@ export default function AboutPage() {
                         >
                           {edu.semesterOne.university} ↗
                         </a>{" "}
-                        — {edu.semesterOne.major}
+                        —{" "}
+                        {edu.semesterOne.majorUrl ? (
+                          <a
+                            href={edu.semesterOne.majorUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-slate-300 underline-offset-2 transition hover:text-[#111827] dark:decoration-white/30 dark:hover:text-white"
+                          >
+                            {edu.semesterOne.major} ↗
+                          </a>
+                        ) : (
+                          edu.semesterOne.major
+                        )}
                       </p>
                     )}
                   </div>
@@ -151,22 +217,9 @@ export default function AboutPage() {
                       {item.description}
                     </p>
                   </div>
-                  <div className="flex shrink-0 flex-row items-center gap-2 sm:flex-col sm:items-end">
-                    <span className="w-fit rounded-md bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:bg-white/[0.07] dark:text-slate-300">
-                      {item.period}
-                    </span>
-                    {item.url && (
-                      <a
-                        href={item.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#111827] transition hover:underline dark:text-slate-200"
-                      >
-                        <span>Program site</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
+                  <span className="w-fit shrink-0 rounded-md bg-slate-100 px-3 py-1 font-mono text-xs font-medium text-slate-700 dark:bg-white/[0.07] dark:text-slate-300">
+                    {item.period}
+                  </span>
                 </div>
               </div>
             ))}
